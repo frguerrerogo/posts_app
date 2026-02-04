@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/core.dart';
 import '../../posts.dart';
 
+// === DATA LAYER ===
 /// DataSources
 final postsRemoteDataSourceProvider = Provider<PostsRemoteDataSource>((ref) {
   final dio = ref.watch(dioProvider);
@@ -14,6 +15,7 @@ final postAdapterProvider = Provider<PostAdapter>((ref) {
   return PostAdapter();
 });
 
+// === DOMAIN LAYER ===
 /// Repositories
 final postsRepositoryProvider = Provider<PostsRepository>((ref) {
   final remoteDataSource = ref.watch(postsRemoteDataSourceProvider);

@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
     final appTheme = AppTheme();
 
     return MaterialApp.router(
-      title: 'BTG Fund Manager',
+      title: 'Posts App',
       debugShowCheckedModeBanner: false,
       theme: appTheme.getTheme(),
       routerConfig: appRouter,

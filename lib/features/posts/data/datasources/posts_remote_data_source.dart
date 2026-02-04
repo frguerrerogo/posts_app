@@ -1,11 +1,16 @@
 import 'package:dio/dio.dart';
 
+import '../../../../core/config/api_config.dart';
+import '../../../../core/exceptions/app_exceptions.dart';
 import '../../posts.dart';
 
+/// Abstract class defining the contract for remote post data access
 abstract class PostsRemoteDataSource {
+  /// Fetches a list of posts from the remote API
   Future<List<PostModel>> getPosts();
 }
 
+/// Implementation of [PostsRemoteDataSource] using Dio HTTP client
 class PostsRemoteDataSourceImpl implements PostsRemoteDataSource {
   PostsRemoteDataSourceImpl({required this.dio});
 
@@ -14,16 +19,32 @@ class PostsRemoteDataSourceImpl implements PostsRemoteDataSource {
   @override
   Future<List<PostModel>> getPosts() async {
     try {
-      final response = await dio.get('https://jsonplaceholder.typicode.com/posts');
+      final response = await dio.get('${ApiConfig.baseUrl}/posts');
 
       if (response.statusCode == 200) {
         final List<dynamic> data = response.data;
-        return data.map((json) => PostModel.fromJson(json)).toList();
+        try {
+          return data.map((json) => PostModel.fromJson(json as Map<String, dynamic>)).toList();
+        } catch (e) {
+          throw ParseException(message: 'Failed to parse posts: $e');
+        }
       } else {
-        throw Exception('Failed to load posts');
+        throw NetworkException(message: 'Failed to load posts', statusCode: response.statusCode);
+      }
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout) {
+        throw TimeoutException(message: 'Request timeout while fetching posts');
+      } else if (e.type == DioExceptionType.unknown) {
+        throw NetworkException(
+          message: 'Network error: ${e.message}',
+          statusCode: e.response?.statusCode,
+        );
+      } else {
+        throw ApiException(message: 'API error: ${e.message}');
       }
     } catch (e) {
-      throw Exception('Error fetching posts: $e');
+      throw ApiException(message: 'Unexpected error: $e');
     }
   }
 }
