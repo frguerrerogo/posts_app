@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
+import '../core.dart';
 
 class ErrorPage extends StatelessWidget {
   const ErrorPage({super.key, this.error});
@@ -30,7 +31,7 @@ class ErrorPage extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               ElevatedButton.icon(
-                onPressed: () => context.go('/posts'),
+                onPressed: () => const PostsRoute().go(context),
                 icon: const Icon(Icons.home),
                 label: const Text('Volver al inicio'),
                 style: ElevatedButton.styleFrom(

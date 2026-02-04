@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/posts/presentation/pages/post_detail_page.dart';
-import '../../features/posts/presentation/pages/posts_page.dart';
+import '../../features/posts/presentation/presentation.dart';
 
 part 'app_routes.g.dart';
 
-/// POSTS - Estructura jerárquica con rutas anidadas
+/// POSTS - Hierarchical structure with nested paths
 @TypedGoRoute<PostsRoute>(
   path: '/posts',
   routes: [TypedGoRoute<PostDetailRoute>(path: ':id')],
@@ -20,7 +19,7 @@ class PostsRoute extends GoRouteData with $PostsRoute {
   }
 }
 
-/// Detalle de un post específico - Ruta: /posts/:id
+/// Details of a specific post - Path: /posts/:id
 class PostDetailRoute extends GoRouteData with $PostDetailRoute {
   const PostDetailRoute({required this.id});
 
