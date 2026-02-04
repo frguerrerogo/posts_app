@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/posts/presentation/presentation.dart';
+import '../../features/posts/posts.dart';
 
 part 'app_routes.g.dart';
 

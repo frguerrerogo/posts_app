@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../../../core/router/app_routes.dart';
 import '../../domain/entities/post.dart';
 
 /// Reusable post card widget
@@ -14,7 +14,7 @@ class PostCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: ListTile(
-        onTap: () => context.push('/posts/${post.id}'),
+        onTap: () => PostDetailRoute(id: post.id).push(context),
         title: Text(
           post.title,
           maxLines: 2,
@@ -30,7 +30,7 @@ class PostCard extends StatelessWidget {
             style: const TextStyle(fontSize: 14),
           ),
         ),
-        trailing: CircleAvatar(child: Text(post.userId.toString())),
+        trailing: const Icon(Icons.favorite_border, color: Colors.grey, size: 28),
       ),
     );
   }

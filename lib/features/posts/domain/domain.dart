@@ -1,3 +1,6 @@
-export 'entities/entities.dart';
-export 'repositories/repositories.dart';
-export 'usecases/usecases.dart';
+// === ENTITIES ===
+export 'entities/post.dart';
+// === REPOSITORIES ===
+export 'repositories/posts_repository.dart';
+// === USECASES ===
+export 'usecases/get_posts_usecase.dart';
