@@ -3,37 +3,60 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../posts.dart';
 
-/// Page displaying list of posts
-class PostsPage extends ConsumerWidget {
+/// Page displaying list of posts with search functionality
+class PostsPage extends ConsumerStatefulWidget {
   const PostsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PostsPage> createState() => _PostsPageState();
+}
+
+class _PostsPageState extends ConsumerState<PostsPage> {
+  @override
+  void initState() {
+    super.initState();
+    // Load posts when the page starts
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(postsProvider.notifier).fetchPosts();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final postsState = ref.watch(postsProvider);
+    final filteredPosts = ref.watch(filteredPostsProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Posts'), centerTitle: true),
-      body: postsState.isLoading
-          ? const Center(child: CircularProgressIndicator())
-          : postsState.error != null
-          ? PostsErrorWidget(
-              error: postsState.error!,
-              onRetry: () => ref.read(postsProvider.notifier).fetchPosts(),
-            )
-          : postsState.posts.isEmpty
-          ? const Center(child: Text('No posts available'))
-          : RefreshIndicator(
-              onRefresh: () => ref.read(postsProvider.notifier).fetchPosts(),
-              child: ListView.builder(
-                itemCount: postsState.posts.length,
-                itemBuilder: (context, index) => PostCard(post: postsState.posts[index]),
-              ),
-            ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => ref.read(postsProvider.notifier).fetchPosts(),
-        tooltip: 'Refresh',
-        child: const Icon(Icons.refresh),
+      body: Column(
+        children: [
+          SearchPostsField(
+            onChanged: (value) {
+              ref.read(postsProvider.notifier).updateSearchQuery(value);
+            },
+          ),
+          Expanded(child: _buildBody(postsState, filteredPosts)),
+        ],
       ),
+    );
+  }
+
+  /// Builds the appropriate body widget based on state
+  Widget _buildBody(PostsState state, List<Post> filteredPosts) {
+    if (state.isLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (state.hasError) {
+      return PostsErrorWidget(
+        error: state.error!,
+        onRetry: () => ref.read(postsProvider.notifier).fetchPosts(),
+      );
+    }
+
+    return PostsListView(
+      posts: filteredPosts,
+      onRefresh: () => ref.read(postsProvider.notifier).fetchPosts(),
     );
   }
 }
