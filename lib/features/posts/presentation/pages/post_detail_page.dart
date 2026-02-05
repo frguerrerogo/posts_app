@@ -20,6 +20,10 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
   void initState() {
     super.initState();
     _isLiked = false;
+    // Fetch comments when the page is initialized
+    Future.microtask(() {
+      ref.read(commentsProvider.notifier).fetchComments(widget.postId);
+    });
   }
 
   void _toggleLike() {
@@ -50,22 +54,26 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
           ),
         ],
       ),
-      body: post.id == 0
-          ? const Center(child: Text('Post not found'))
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    post.title,
-                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(post.body, style: const TextStyle(fontSize: 16)),
-                ],
-              ),
-            ),
+      body: post.id == 0 ? const Center(child: Text('Post not found')) : _buildBody(post),
+    );
+  }
+
+  Widget _buildBody(Post post) {
+    return CustomScrollView(
+      slivers: [
+        // Post Header
+        SliverToBoxAdapter(
+          child: PostHeader(title: post.title, isLiked: _isLiked, onLikePressed: _toggleLike),
+        ),
+        // Post Body
+        SliverToBoxAdapter(child: PostBody(body: post.body)),
+        // Comments Section Title
+        const SliverToBoxAdapter(child: SectionTitle(title: 'Comments')),
+        // Comments List
+        CommentsSection(postId: widget.postId),
+        // Bottom Padding
+        const SliverToBoxAdapter(child: SizedBox(height: 16)),
+      ],
     );
   }
 }
