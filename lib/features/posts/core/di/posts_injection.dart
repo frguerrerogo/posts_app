@@ -42,3 +42,9 @@ final getCommentsByPostIdUseCaseProvider = Provider<GetCommentsByPostIdUseCase>(
   final repository = ref.watch(postsRepositoryProvider);
   return GetCommentsByPostIdUseCase(repository: repository);
 });
+
+final toggleLikeUseCaseProvider = Provider<ToggleLikeUseCase>((ref) {
+  final repository = ref.watch(postsRepositoryProvider);
+  final notificationService = ref.watch(notificationServiceProvider);
+  return ToggleLikeUseCase(repository: repository, notificationService: notificationService);
+});

@@ -1,6 +1,6 @@
 import 'package:pigeon/pigeon.dart';
 
-// Configuración de Pigeon
+// Pigeon Configuration
 @ConfigurePigeon(
   PigeonOptions(
     dartOut: 'lib/pigeon/notification_api.g.dart',
@@ -12,7 +12,7 @@ import 'package:pigeon/pigeon.dart';
     dartPackageName: 'posts_app',
   ),
 )
-/// Payload que se enviará desde Flutter hacia el código nativo
+/// Payload to be sent from Flutter to the native code
 class NotificationPayload {
   const NotificationPayload({required this.id, required this.title, required this.message});
 
@@ -21,14 +21,14 @@ class NotificationPayload {
   final String message;
 }
 
-/// API que será implementada en el lado NATIVO
-/// Flutter LLAMA a estos métodos, Nativo los IMPLEMENTA
+/// API to be implemented on the NATIVE side
+/// Flutter CALLS these methods, Native IMPLEMENTS them
 @HostApi()
 abstract class NotificationApi {
-  /// Muestra una notificación local
+  /// Show local notification
   void showNotification(NotificationPayload payload);
 
-  /// Solicita permisos de notificación (principalmente para iOS)
+  /// Request notification permissions
   @async
   bool requestNotificationPermissions();
 }

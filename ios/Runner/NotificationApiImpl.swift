@@ -8,21 +8,18 @@ class NotificationApiImpl: NotificationApi {
         content.title = payload.title
         content.body = payload.message
         content.sound = .default
+        content.badge = NSNumber(value: UIApplication.shared.applicationIconBadgeNumber + 1)
 
-        // Create an immediate trigger (1 second)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)
-
-        // Create the notification request
         let request = UNNotificationRequest(
             identifier: payload.id,
             content: content,
             trigger: trigger
         )
 
-        // Add the notification
         UNUserNotificationCenter.current().add(request) { error in
             if let error = error {
-                print("Error mostrando notificación: \(error.localizedDescription)")
+                print("Error showing notification: \(error.localizedDescription)")
             }
         }
     }
@@ -30,8 +27,14 @@ class NotificationApiImpl: NotificationApi {
     func requestNotificationPermissions(completion: @escaping (Result<Bool, Error>) -> Void) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             if let error = error {
+                print("Error requesting permissions: \(error.localizedDescription)")
                 completion(.failure(error))
             } else {
+                if granted {
+                    DispatchQueue.main.async {
+                        UIApplication.shared.registerForRemoteNotifications()
+                    }
+                }
                 completion(.success(granted))
             }
         }

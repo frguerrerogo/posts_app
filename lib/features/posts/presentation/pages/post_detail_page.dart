@@ -37,7 +37,11 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: () => ref.read(postsProvider.notifier).toggleLike(widget.postId),
+            onPressed: () async {
+              final useCase = ref.read(toggleLikeUseCaseProvider);
+              await useCase(post);
+              ref.read(postsProvider.notifier).toggleLike(widget.postId);
+            },
             icon: Icon(
               post.isLiked ? Icons.favorite : Icons.favorite_border,
               color: post.isLiked ? Colors.red : Colors.grey,

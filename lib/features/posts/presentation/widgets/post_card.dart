@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/router/app_routes.dart';
-import '../../domain/entities/post.dart';
+import '../../posts.dart';
 
 /// Reusable post card widget
-class PostCard extends StatelessWidget {
+class PostCard extends ConsumerWidget {
   const PostCard({super.key, required this.post});
 
   final Post post;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: ListTile(
@@ -30,10 +31,17 @@ class PostCard extends StatelessWidget {
             style: const TextStyle(fontSize: 14),
           ),
         ),
-        trailing: Icon(
-          post.isLiked ? Icons.favorite : Icons.favorite_border,
-          color: post.isLiked ? Colors.red : Colors.grey,
-          size: 28,
+        trailing: IconButton(
+          icon: Icon(
+            post.isLiked ? Icons.favorite : Icons.favorite_border,
+            color: post.isLiked ? Colors.red : Colors.grey,
+            size: 28,
+          ),
+          onPressed: () async {
+            final useCase = ref.read(toggleLikeUseCaseProvider);
+            await useCase(post);
+            ref.read(postsProvider.notifier).toggleLike(post.id);
+          },
         ),
       ),
     );
