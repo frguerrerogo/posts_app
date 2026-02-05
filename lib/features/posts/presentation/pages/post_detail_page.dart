@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/core.dart';
 import '../../posts.dart';
 
 /// Page displaying the details of a single post
@@ -33,23 +34,38 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Post Detail'),
-        centerTitle: true,
+        title: const Text('Detalles'),
+        elevation: 0,
         actions: [
-          IconButton(
-            onPressed: () async {
-              final useCase = ref.read(toggleLikeUseCaseProvider);
-              await useCase(post);
-              ref.read(postsProvider.notifier).toggleLike(widget.postId);
-            },
-            icon: Icon(
-              post.isLiked ? Icons.favorite : Icons.favorite_border,
-              color: post.isLiked ? Colors.red : Colors.grey,
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Center(
+              child: GestureDetector(
+                onTap: () async {
+                  final useCase = ref.read(toggleLikeUseCaseProvider);
+                  await useCase(post);
+                  ref.read(postsProvider.notifier).toggleLike(widget.postId);
+                },
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AnimatedScale(
+                      scale: post.isLiked ? 1.3 : 1.0,
+                      duration: const Duration(milliseconds: 300),
+                      child: Icon(
+                        post.isLiked ? Icons.favorite : Icons.favorite_border,
+                        color: post.isLiked ? AppColors.like : Colors.white70,
+                        size: 24,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ],
       ),
-      body: post.id == 0 ? const Center(child: Text('Post not found')) : _buildBody(post),
+      body: post.id == 0 ? const Center(child: Text('Post no encontrado')) : _buildBody(post),
     );
   }
 
@@ -58,14 +74,15 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
       slivers: [
         // Post Header
         SliverToBoxAdapter(child: PostHeader(title: post.title)),
+        const SliverToBoxAdapter(child: SizedBox(height: 8)),
         // Post Body
         SliverToBoxAdapter(child: PostBody(body: post.body)),
         // Comments Section Title
-        const SliverToBoxAdapter(child: SectionTitle(title: 'Comments')),
+        const SliverToBoxAdapter(child: SectionTitle(title: 'Comentarios')),
         // Comments List
         CommentsSection(postId: widget.postId),
         // Bottom Padding
-        const SliverToBoxAdapter(child: SizedBox(height: 16)),
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );
   }

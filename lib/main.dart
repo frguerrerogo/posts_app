@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/core.dart';
 
 void main() {
-  // Habilitar Riverpod en toda la aplicación.
+  // Enable Riverpod throughout the application.
   runApp(const ProviderScope(child: MyApp()));
 }
 

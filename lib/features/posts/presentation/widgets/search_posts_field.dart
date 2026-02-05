@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/core.dart';
+
 /// Search field for filtering posts by title or content
 class SearchPostsField extends StatefulWidget {
   const SearchPostsField({required this.onChanged, super.key});
@@ -34,17 +36,26 @@ class _SearchPostsFieldState extends State<SearchPostsField> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: TextField(
         controller: _controller,
         decoration: InputDecoration(
-          hintText: 'Buscar por título o contenido...',
-          prefixIcon: const Icon(Icons.search),
+          hintText: 'Buscar posts...',
+          prefixIcon: const Icon(Icons.search, size: 20),
           suffixIcon: _controller.text.isNotEmpty
-              ? IconButton(icon: const Icon(Icons.clear), onPressed: _clearSearch)
+              ? GestureDetector(
+                  onTap: _clearSearch,
+                  child: const Icon(Icons.close, size: 20, color: AppColors.textHint),
+                )
               : null,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-          contentPadding: const EdgeInsets.symmetric(vertical: 12),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+          filled: true,
+          fillColor: AppColors.bgLighter,
+          contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 20),
+          hintStyle: AppTextStyles.hint,
         ),
         onChanged: (value) {
           setState(() {});

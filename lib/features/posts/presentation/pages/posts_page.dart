@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/core.dart';
 import '../../posts.dart';
 
 /// Page displaying list of posts with search functionality
@@ -27,13 +28,16 @@ class _PostsPageState extends ConsumerState<PostsPage> {
     final filteredPosts = ref.watch(filteredPostsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Posts'), centerTitle: true),
+      appBar: AppBar(title: const Text('Posts'), elevation: 0),
       body: Column(
         children: [
-          SearchPostsField(
-            onChanged: (value) {
-              ref.read(postsProvider.notifier).updateSearchQuery(value);
-            },
+          Container(
+            color: AppColors.primary,
+            child: SearchPostsField(
+              onChanged: (value) {
+                ref.read(postsProvider.notifier).updateSearchQuery(value);
+              },
+            ),
           ),
           Expanded(child: _buildBody(postsState, filteredPosts)),
         ],
@@ -44,7 +48,16 @@ class _PostsPageState extends ConsumerState<PostsPage> {
   /// Builds the appropriate body widget based on state
   Widget _buildBody(PostsState state, List<Post> filteredPosts) {
     if (state.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary)),
+            SizedBox(height: 16),
+            Text('Cargando posts...', style: AppTextStyles.loadingText),
+          ],
+        ),
+      );
     }
 
     if (state.hasError) {

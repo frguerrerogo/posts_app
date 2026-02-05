@@ -5,4 +5,6 @@ export 'exceptions/app_exceptions.dart';
 export 'router/app_router.dart';
 export 'router/app_routes.dart';
 export 'services/notification_service.dart';
+export 'theme/app_colors.dart';
+export 'theme/app_text_styles.dart';
 export 'theme/app_theme.dart';
