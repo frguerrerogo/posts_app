@@ -79,6 +79,15 @@ class PostsNotifier extends Notifier<PostsState> {
   void updateSearchQuery(String query) {
     state = state.copyWith(searchQuery: query);
   }
+
+  /// Toggles the like status of a post and reflects it immediately
+  void toggleLike(int postId) {
+    state = state.copyWith(
+      posts: state.posts
+          .map((post) => post.id == postId ? post.copyWith(isLiked: !post.isLiked) : post)
+          .toList(),
+    );
+  }
 }
 
 /// Provider exposing the posts notifier and state

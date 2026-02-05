@@ -30,7 +30,11 @@ class PostCard extends StatelessWidget {
             style: const TextStyle(fontSize: 14),
           ),
         ),
-        trailing: const Icon(Icons.favorite_border, color: Colors.grey, size: 28),
+        trailing: Icon(
+          post.isLiked ? Icons.favorite : Icons.favorite_border,
+          color: post.isLiked ? Colors.red : Colors.grey,
+          size: 28,
+        ),
       ),
     );
   }

@@ -14,21 +14,12 @@ class PostDetailPage extends ConsumerStatefulWidget {
 }
 
 class _PostDetailPageState extends ConsumerState<PostDetailPage> {
-  late bool _isLiked;
-
   @override
   void initState() {
     super.initState();
-    _isLiked = false;
     // Fetch comments when the page is initialized
     Future.microtask(() {
       ref.read(commentsProvider.notifier).fetchComments(widget.postId);
-    });
-  }
-
-  void _toggleLike() {
-    setState(() {
-      _isLiked = !_isLiked;
     });
   }
 
@@ -46,10 +37,10 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
         centerTitle: true,
         actions: [
           IconButton(
-            onPressed: _toggleLike,
+            onPressed: () => ref.read(postsProvider.notifier).toggleLike(widget.postId),
             icon: Icon(
-              _isLiked ? Icons.favorite : Icons.favorite_border,
-              color: _isLiked ? Colors.red : Colors.grey,
+              post.isLiked ? Icons.favorite : Icons.favorite_border,
+              color: post.isLiked ? Colors.red : Colors.grey,
             ),
           ),
         ],
@@ -62,9 +53,7 @@ class _PostDetailPageState extends ConsumerState<PostDetailPage> {
     return CustomScrollView(
       slivers: [
         // Post Header
-        SliverToBoxAdapter(
-          child: PostHeader(title: post.title, isLiked: _isLiked, onLikePressed: _toggleLike),
-        ),
+        SliverToBoxAdapter(child: PostHeader(title: post.title)),
         // Post Body
         SliverToBoxAdapter(child: PostBody(body: post.body)),
         // Comments Section Title

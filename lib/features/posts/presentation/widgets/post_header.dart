@@ -1,17 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// Widget displaying the post header with title and like button
+/// Widget displaying the post header with title
 class PostHeader extends StatelessWidget {
-  const PostHeader({
-    super.key,
-    required this.title,
-    required this.isLiked,
-    required this.onLikePressed,
-  });
+  const PostHeader({super.key, required this.title});
 
   final String title;
-  final bool isLiked;
-  final VoidCallback onLikePressed;
 
   @override
   Widget build(BuildContext context) {
