@@ -79,7 +79,7 @@ class FlutterError (
 ) : Throwable()
 
 /**
- * Payload que se enviará desde Flutter hacia el código nativo
+ * Payload to be sent from Flutter to the native code
  *
  * Generated class from Pigeon that represents data sent in messages.
  */
@@ -139,15 +139,15 @@ private open class NotificationApiPigeonCodec : StandardMessageCodec() {
 
 
 /**
- * API que será implementada en el lado NATIVO
- * Flutter LLAMA a estos métodos, Nativo los IMPLEMENTA
+ * API to be implemented on the NATIVE side
+ * Flutter CALLS these methods, Native IMPLEMENTS them
  *
  * Generated interface from Pigeon that represents a handler of messages from Flutter.
  */
 interface NotificationApi {
-  /** Muestra una notificación local */
+  /** Show local notification */
   fun showNotification(payload: NotificationPayload)
-  /** Solicita permisos de notificación (principalmente para iOS) */
+  /** Request notification permissions */
   fun requestNotificationPermissions(callback: (Result<Boolean>) -> Unit)
 
   companion object {

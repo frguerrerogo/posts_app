@@ -128,7 +128,7 @@ func deepHashNotificationApi(value: Any?, hasher: inout Hasher) {
 
     
 
-/// Payload que se enviará desde Flutter hacia el código nativo
+/// Payload to be sent from Flutter to the native code
 ///
 /// Generated class from Pigeon that represents data sent in messages.
 struct NotificationPayload: Hashable {
@@ -200,14 +200,14 @@ class NotificationApiPigeonCodec: FlutterStandardMessageCodec, @unchecked Sendab
 }
 
 
-/// API que será implementada en el lado NATIVO
-/// Flutter LLAMA a estos métodos, Nativo los IMPLEMENTA
+/// API to be implemented on the NATIVE side
+/// Flutter CALLS these methods, Native IMPLEMENTS them
 ///
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol NotificationApi {
-  /// Muestra una notificación local
+  /// Show local notification
   func showNotification(payload: NotificationPayload) throws
-  /// Solicita permisos de notificación (principalmente para iOS)
+  /// Request notification permissions
   func requestNotificationPermissions(completion: @escaping (Result<Bool, Error>) -> Void)
 }
 
@@ -217,7 +217,7 @@ class NotificationApiSetup {
   /// Sets up an instance of `NotificationApi` to handle messages through the `binaryMessenger`.
   static func setUp(binaryMessenger: FlutterBinaryMessenger, api: NotificationApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
-    /// Muestra una notificación local
+    /// Show local notification
     let showNotificationChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.posts_app.NotificationApi.showNotification\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       showNotificationChannel.setMessageHandler { message, reply in
@@ -233,7 +233,7 @@ class NotificationApiSetup {
     } else {
       showNotificationChannel.setMessageHandler(nil)
     }
-    /// Solicita permisos de notificación (principalmente para iOS)
+    /// Request notification permissions
     let requestNotificationPermissionsChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.posts_app.NotificationApi.requestNotificationPermissions\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
     if let api = api {
       requestNotificationPermissionsChannel.setMessageHandler { _, reply in

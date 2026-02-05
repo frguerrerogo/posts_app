@@ -31,7 +31,7 @@ bool _deepEquals(Object? a, Object? b) {
   return a == b;
 }
 
-/// Payload que se enviará desde Flutter hacia el código nativo
+/// Payload to be sent from Flutter to the native code
 class NotificationPayload {
   NotificationPayload({required this.id, required this.title, required this.message});
 
@@ -101,8 +101,8 @@ class _PigeonCodec extends StandardMessageCodec {
   }
 }
 
-/// API que será implementada en el lado NATIVO
-/// Flutter LLAMA a estos métodos, Nativo los IMPLEMENTA
+/// API to be implemented on the NATIVE side
+/// Flutter CALLS these methods, Native IMPLEMENTS them
 class NotificationApi {
   /// Constructor for [NotificationApi].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
@@ -118,7 +118,7 @@ class NotificationApi {
 
   final String pigeonVar_messageChannelSuffix;
 
-  /// Muestra una notificación local
+  /// Show local notification
   Future<void> showNotification(NotificationPayload payload) async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.posts_app.NotificationApi.showNotification$pigeonVar_messageChannelSuffix';
@@ -142,7 +142,7 @@ class NotificationApi {
     }
   }
 
-  /// Solicita permisos de notificación (principalmente para iOS)
+  /// Request notification permissions
   Future<bool> requestNotificationPermissions() async {
     final pigeonVar_channelName =
         'dev.flutter.pigeon.posts_app.NotificationApi.requestNotificationPermissions$pigeonVar_messageChannelSuffix';
