@@ -6,6 +6,6 @@
 
 library;
 
-export '../../features/posts/core/di/posts_injection.dart';
+export 'feactures/posts_injection.dart';
 export 'core/dio_providers.dart';
 export 'core/notification_service_providers.dart';

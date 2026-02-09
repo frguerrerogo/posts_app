@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/core.dart';
-import '../../posts.dart';
+import '../../../features/posts/posts.dart';
+import '../../core.dart';
 
 // === DATA LAYER ===
 /// DataSources
@@ -47,4 +47,25 @@ final toggleLikeUseCaseProvider = Provider<ToggleLikeUseCase>((ref) {
   final repository = ref.watch(postsRepositoryProvider);
   final notificationService = ref.watch(notificationServiceProvider);
   return ToggleLikeUseCase(repository: repository, notificationService: notificationService);
+});
+
+/// Grouped UseCases (optional convenience)
+class PostsUseCases {
+  PostsUseCases({
+    required this.getPosts,
+    required this.getCommentsByPostId,
+    required this.toggleLike,
+  });
+
+  final GetPostsUseCase getPosts;
+  final GetCommentsByPostIdUseCase getCommentsByPostId;
+  final ToggleLikeUseCase toggleLike;
+}
+
+final postsUseCasesProvider = Provider<PostsUseCases>((ref) {
+  return PostsUseCases(
+    getPosts: ref.watch(getPostsUseCaseProvider),
+    getCommentsByPostId: ref.watch(getCommentsByPostIdUseCaseProvider),
+    toggleLike: ref.watch(toggleLikeUseCaseProvider),
+  );
 });
